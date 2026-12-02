@@ -1,19 +1,24 @@
 # Laravel for Go Application
 
-This is a full-stack Laravel for Go application with an Inertia + React + TypeScript + Tailwind frontend.
+This is a full-stack Laravel for Go application with an Inertia + Vue + TypeScript + Tailwind frontend: a port of the Inertia.js v3 kitchen sink demo (https://github.com/inertiajs/demo-v3). The `inertia-frontend` skill shows React examples; the same Inertia patterns apply, written with `@inertiajs/vue3`.
 
 ## Project Layout
 
 - `bootstrap/app.go` — Application options (`bootstrap.Options()`), routes, middleware, database drivers, migrations, seeders, commands, schedule, listeners, jobs, and services.
 - `routes/` — Route definitions (`web.go`, `api.go`, `channels.go`).
-- `handlers/` — Request handler packages organized by resource.
+- `handlers/` — Request handler packages organized by resource. The CRM's are top-level (`contacts`, `organizations`, ...), and each feature page's live under `handlers/features/<category>/<page>`, with sub-resources nested below their page (`liveprops/votes`).
 - `models/` — Database models (and `CurrentUser`).
-- `services/` — Application services built in `services.New` and accessed via `services.From(ctx)`.
+- `services/` — Application services built in `services.New` and accessed via `services.From(ctx)`, including the demo's `DEMO_QUERY_METHOD` and `DEMO_LATENCY` settings.
+- `actions/` — Domain operations shared by handlers and commands (the demo reset, the live props poll).
+- `middleware/` — The app's middleware: the per-IP throttles and the appearance cookie for the root view.
+- `support/precognitive/` — `precognitive.Validate[T]`, which answers Precognition requests.
+- `support/latency/` — `latency.Simulate`, the deliberate pauses of the loading-state demos.
 - `commands/` — Console commands and scheduled tasks.
 - `jobs/` — Queued jobs.
 - `events/` & `listeners/` — Application events and listeners.
 - `database/` — Migrations, seeders, and factories.
-- `resources/js/pages/` — Inertia React page components.
+- `resources/js/pages/` — Inertia Vue page components.
+- `resources/js/wayfinder/` — Typed route helpers generated from `laravel route:list` by `npm run wayfinder` (don't edit; regenerate after changing routes or handlers).
 - `tests/feature/` — Feature and direct component tests using `tests.New(t)`.
 
 ## Commands
@@ -22,7 +27,8 @@ This is a full-stack Laravel for Go application with an Inertia + React + TypeSc
 - Run app commands: `laravel <command>` (e.g. `laravel route:list`, `laravel list`, `laravel migrate`), or `go run . <command>` if the `laravel` CLI is not installed
 - Vet Go: `go vet ./...`
 - Format Go: `gofmt -w .`
-- Typecheck frontend: `npm run types:check`
+- Typecheck frontend: `npm run types:check` (vue-tsc)
+- Regenerate route helpers: `npm run wayfinder`
 - Lint/format frontend: `npm run check` / `npm run check:fix`
 - Build frontend assets: `npm run build` (or `npm run build:ssr` for SSR)
 
