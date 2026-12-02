@@ -1,12 +1,6 @@
 package routes
 
-import (
-	"go.laravel.com/routing"
-	"go.laravel.com/web"
-)
+import "go.laravel.com/routing"
 
-func Channels(channel *routing.Channels) {
-	channel.Private("example-channel", func(r *web.Request) (bool, error) {
-		return true, nil
-	})
-}
+// The demo only broadcasts on public channels, which need no authorization...
+func Channels(channel *routing.Channels) {}
